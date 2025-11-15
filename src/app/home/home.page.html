@@ -1,20 +1,52 @@
 <ion-header [translucent]="true">
-  <ion-toolbar>
+  <ion-toolbar color="primary">
     <ion-title>
-      Blank
+      GameData
     </ion-title>
   </ion-toolbar>
 </ion-header>
 
-<ion-content [fullscreen]="true">
+<ion-content [fullscreen]="true" class="home-content">
   <ion-header collapse="condense">
-    <ion-toolbar>
-      <ion-title size="large">Blank</ion-title>
+    <ion-toolbar color="primary">
+      <ion-title size="large">GameData</ion-title>
     </ion-toolbar>
   </ion-header>
 
-  <div id="container">
-    <strong>Ready to create an app?</strong>
-    <p>Start with Ionic <a target="_blank" rel="noopener noreferrer" href="https://ionicframework.com/docs/components">UI Components</a></p>
+  <div class="home-container">
+    <div class="welcome-section">
+      <ion-icon name="game-controller-outline" class="main-icon"></ion-icon>
+      <h1>Bem-vindo ao GameData</h1>
+      <p class="subtitle">Descubra informações sobre jogos da Steam</p>
+    </div>
+
+    <div class="features-section">
+      <ion-card class="feature-card">
+        <ion-card-header>
+          <ion-icon name="search-outline" class="feature-icon"></ion-icon>
+          <ion-card-title>Buscar Jogos</ion-card-title>
+        </ion-card-header>
+        <ion-card-content>
+          <p>Encontre jogos da Steam usando nossa busca avançada</p>
+        </ion-card-content>
+      </ion-card>
+
+      <ion-card class="feature-card">
+        <ion-card-header>
+          <ion-icon name="information-circle-outline" class="feature-icon"></ion-icon>
+          <ion-card-title>Detalhes Completos</ion-card-title>
+        </ion-card-header>
+        <ion-card-content>
+          <p>Veja informações detalhadas sobre cada jogo</p>
+        </ion-card-content>
+      </ion-card>
+    </div>
+
+    <div class="home-actions">
+      <ion-button expand="block" size="large" routerLink="/listar" class="primary-button">
+        <ion-icon name="search" slot="start"></ion-icon>
+        Buscar Jogos
+      </ion-button>
+    </div>
   </div>
 </ion-content>

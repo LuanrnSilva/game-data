@@ -1,0 +1,150 @@
+<ion-header>
+  <ion-toolbar color="primary">
+    <ion-buttons slot="start">
+      <ion-back-button defaultHref="/listar"></ion-back-button>
+    </ion-buttons>
+    <ion-title>Detalhes do Jogo</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="ion-padding">
+  @if (loading) {
+    <div class="loading-container">
+      <ion-spinner name="crescent" color="primary"></ion-spinner>
+      <p class="loading-text">Carregando detalhes...</p>
+    </div>
+  }@else if (details && details.success) {
+    <div class="game-details">
+      <div class="header-section">
+        <img [src]="details.data.header_image" [alt]="details.data.name" class="header-image" />
+        <div class="game-title-section">
+          <h1 class="game-title">{{ details.data.name }}</h1>
+          @if (details.data.price_overview) {
+            <div class="price-section">
+              @if (details.data.price_overview.final > 0) {
+                <span class="final-price">
+                  {{ details.data.price_overview.final / 100 | currency:'BRL':'symbol':'1.2-2' }}
+                </span>
+                @if (details.data.price_overview.initial > details.data.price_overview.final) {
+                  <span class="original-price">
+                    {{ details.data.price_overview.initial / 100 | currency:'BRL':'symbol':'1.2-2' }}
+                  </span>
+                  <span class="discount-badge">
+                    -{{ details.data.price_overview.discount_percent }}%
+                  </span>
+                }
+              }@else {
+                <span class="free-badge">Grátis</span>
+              }
+            </div>
+          }
+        </div>
+      </div>
+
+      <div class="content-section">
+        @if (details.data.short_description) {
+          <ion-card class="info-card">
+            <ion-card-header>
+              <ion-card-title>
+                <ion-icon name="document-text-outline"></ion-icon>
+                Descrição
+              </ion-card-title>
+            </ion-card-header>
+            <ion-card-content>
+              <p class="description">{{ details.data.short_description }}</p>
+            </ion-card-content>
+          </ion-card>
+        }
+
+        @if (details.data.about_the_game) {
+          <ion-card class="info-card">
+            <ion-card-header>
+              <ion-card-title>
+                <ion-icon name="information-circle-outline"></ion-icon>
+                Sobre o Jogo
+              </ion-card-title>
+            </ion-card-header>
+            <ion-card-content>
+              <div class="about-content" [innerHTML]="details.data.about_the_game"></div>
+            </ion-card-content>
+          </ion-card>
+        }
+
+        <div class="details-grid">
+          @if (details.data.release_date && details.data.release_date.date) {
+            <ion-card class="detail-card">
+              <ion-card-content>
+                <ion-icon name="calendar-outline" class="detail-icon"></ion-icon>
+                <h3>Data de Lançamento</h3>
+                <p>{{ details.data.release_date.date }}</p>
+              </ion-card-content>
+            </ion-card>
+          }
+
+          @if (details.data.developers && details.data.developers.length > 0) {
+            <ion-card class="detail-card">
+              <ion-card-content>
+                <ion-icon name="people-outline" class="detail-icon"></ion-icon>
+                <h3>Desenvolvedor{{ details.data.developers.length > 1 ? 'es' : '' }}</h3>
+                <p>{{ details.data.developers.join(', ') }}</p>
+              </ion-card-content>
+            </ion-card>
+          }
+
+          @if (details.data.publishers && details.data.publishers.length > 0) {
+            <ion-card class="detail-card">
+              <ion-card-content>
+                <ion-icon name="business-outline" class="detail-icon"></ion-icon>
+                <h3>Publicador{{ details.data.publishers.length > 1 ? 'es' : '' }}</h3>
+                <p>{{ details.data.publishers.join(', ') }}</p>
+              </ion-card-content>
+            </ion-card>
+          }
+
+          @if (details.data.genres && details.data.genres.length > 0) {
+            <ion-card class="detail-card">
+              <ion-card-content>
+                <ion-icon name="pricetag-outline" class="detail-icon"></ion-icon>
+                <h3>Gêneros</h3>
+                <div class="genres-list">
+                  @for (genre of details.data.genres; track genre.id) {
+                    <span class="genre-tag">{{ genre.description }}</span>
+                  }
+                </div>
+              </ion-card-content>
+            </ion-card>
+          }
+        </div>
+
+        @if (details.data.website) {
+          <ion-card class="info-card">
+            <ion-card-content>
+              <ion-button expand="block" [href]="details.data.website" target="_blank">
+                <ion-icon name="globe-outline" slot="start"></ion-icon>
+                Visitar Site Oficial
+              </ion-button>
+            </ion-card-content>
+          </ion-card>
+        }
+      </div>
+    </div>
+  }@else if (details && !details.success) {
+    <div class="error-state">
+      <ion-icon name="alert-circle-outline" class="error-icon"></ion-icon>
+      <h3>Detalhes não disponíveis</h3>
+      <p>Não foi possível carregar as informações deste jogo.</p>
+      <ion-button fill="outline" routerLink="/listar">
+        Voltar para Busca
+      </ion-button>
+    </div>
+  }@else {
+    <div class="error-state">
+      <ion-icon name="alert-circle-outline" class="error-icon"></ion-icon>
+      <h3>Erro ao carregar</h3>
+      <p>Ocorreu um erro ao buscar os detalhes do jogo.</p>
+      <ion-button fill="outline" routerLink="/listar">
+        Voltar para Busca
+      </ion-button>
+    </div>
+  }
+</ion-content>

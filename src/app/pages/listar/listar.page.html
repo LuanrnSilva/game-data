@@ -1,0 +1,96 @@
+<ion-header>
+  <ion-toolbar color="primary">
+    <ion-title>Buscar Jogos Steam</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="ion-padding">
+  <div class="search-container">
+    <div class="search-box">
+      <ion-input 
+        placeholder="Digite o nome do jogo..." 
+        [(ngModel)]="searchTerm" 
+        (keyup.enter)="doSearch()"
+        class="search-input"
+        clearOnEdit="true">
+      </ion-input>
+      <ion-button 
+        expand="block" 
+        (click)="doSearch()" 
+        [disabled]="loading || !searchTerm.trim()"
+        class="search-button">
+        <ion-icon name="search" slot="start"></ion-icon>
+        Buscar
+      </ion-button>
+    </div>
+  </div>
+
+  @if (loading) {
+    <div class="loading-container">
+      <ion-spinner name="crescent" color="primary"></ion-spinner>
+      <p class="loading-text">Buscando jogos...</p>
+    </div>
+  }@else if (error) {
+    <ion-card class="error-card">
+      <ion-card-content>
+        <ion-icon name="alert-circle-outline" class="error-icon"></ion-icon>
+        <h3>Erro ao buscar</h3>
+        <p>{{ error }}</p>
+        <ion-button fill="outline" (click)="doSearch()" class="retry-button">
+          Tentar novamente
+        </ion-button>
+      </ion-card-content>
+    </ion-card>
+  }@else if (hasSearched && results.length === 0) {
+    <div class="empty-state">
+      <ion-icon name="search-outline" class="empty-icon"></ion-icon>
+      <h3>Nenhum resultado encontrado</h3>
+      <p>Tente buscar com outro termo</p>
+    </div>
+  }@else if (results.length > 0) {
+    <div class="results-header">
+      <h2>{{ results.length }} {{ results.length === 1 ? 'jogo encontrado' : 'jogos encontrados' }}</h2>
+    </div>
+    <div class="results-grid">
+      @for (item of results; track item.id) {
+        <ion-card class="game-card" [routerLink]="'/detalhes/' + item.id">
+          <div class="card-image-wrapper">
+            <img [src]="item.tiny_image || item.small_image" [alt]="item.name" class="game-image" />
+            @if (item.price && item.price.final > 0) {
+              <div class="price-badge">
+                {{ item.price.final / 100 | currency:'BRL':'symbol':'1.2-2' }}
+              </div>
+            }@else {
+              <div class="price-badge free">Grátis</div>
+            }
+          </div>
+          <ion-card-header>
+            <ion-card-title mudaCor>{{ item.name | truncate:50 }}</ion-card-title>
+          </ion-card-header>
+          <ion-card-content>
+            <div class="game-info">
+              <span class="game-id">ID: {{ item.id }}</span>
+              @if (item.price && item.price.original && item.price.original > item.price.final) {
+                <span class="original-price">
+                  {{ item.price.original / 100 | currency:'BRL':'symbol':'1.2-2' }}
+                </span>
+              }
+            </div>
+          </ion-card-content>
+        </ion-card>
+      }
+    </div>
+  }@else {
+    <div class="welcome-state">
+      <ion-icon name="game-controller-outline" class="welcome-icon"></ion-icon>
+      <h3>Bem-vindo!</h3>
+      <p>Digite o nome de um jogo e clique em buscar para começar</p>
+    </div>
+  }
+</ion-content>
+
+<ion-footer>
+  <ion-toolbar color="primary">
+    <ion-title>GameData - Steam Games</ion-title>
+  </ion-toolbar>
+</ion-footer>

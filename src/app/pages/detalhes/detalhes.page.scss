@@ -1,0 +1,254 @@
+.loading-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 3rem 1rem;
+  text-align: center;
+
+  ion-spinner {
+    margin-bottom: 1rem;
+    --color: var(--ion-color-primary);
+  }
+
+  .loading-text {
+    color: var(--ion-color-medium);
+    font-size: 1rem;
+    margin: 0;
+  }
+}
+
+.game-details {
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.header-section {
+  margin-bottom: 2rem;
+
+  .header-image {
+    width: 100%;
+    height: auto;
+    border-radius: 16px;
+    margin-bottom: 1rem;
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.1);
+  }
+
+  .game-title-section {
+    .game-title {
+      font-size: 1.8rem;
+      font-weight: bold;
+      color: var(--ion-color-dark);
+      margin: 0 0 1rem 0;
+      line-height: 1.3;
+    }
+
+    .price-section {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      flex-wrap: wrap;
+
+      .final-price {
+        font-size: 1.5rem;
+        font-weight: bold;
+        color: var(--ion-color-success);
+      }
+
+      .original-price {
+        font-size: 1.2rem;
+        color: var(--ion-color-medium);
+        text-decoration: line-through;
+      }
+
+      .discount-badge {
+        background: var(--ion-color-danger);
+        color: white;
+        padding: 0.3rem 0.8rem;
+        border-radius: 8px;
+        font-weight: 600;
+        font-size: 0.9rem;
+      }
+
+      .free-badge {
+        background: var(--ion-color-primary);
+        color: white;
+        padding: 0.5rem 1rem;
+        border-radius: 8px;
+        font-weight: 600;
+        font-size: 1.1rem;
+      }
+    }
+  }
+}
+
+.content-section {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.info-card {
+  margin: 0;
+  border-radius: 16px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+
+  ion-card-header {
+    padding-bottom: 0.5rem;
+
+    ion-card-title {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-size: 1.2rem;
+      font-weight: 600;
+
+      ion-icon {
+        font-size: 1.5rem;
+        color: var(--ion-color-primary);
+      }
+    }
+  }
+
+  ion-card-content {
+    .description {
+      font-size: 1rem;
+      line-height: 1.6;
+      color: var(--ion-color-dark);
+      margin: 0;
+    }
+
+    .about-content {
+      font-size: 1rem;
+      line-height: 1.8;
+      color: var(--ion-color-dark);
+
+      ::ng-deep {
+        p {
+          margin: 0 0 1rem 0;
+        }
+
+        h1, h2, h3, h4, h5, h6 {
+          margin-top: 1.5rem;
+          margin-bottom: 0.5rem;
+          color: var(--ion-color-dark);
+        }
+
+        ul, ol {
+          padding-left: 1.5rem;
+          margin: 0.5rem 0;
+        }
+
+        li {
+          margin: 0.5rem 0;
+        }
+      }
+    }
+  }
+}
+
+.details-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1rem;
+  margin-bottom: 1rem;
+}
+
+.detail-card {
+  margin: 0;
+  border-radius: 12px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+
+  ion-card-content {
+    text-align: center;
+    padding: 1rem;
+
+    .detail-icon {
+      font-size: 2rem;
+      color: var(--ion-color-primary);
+      margin-bottom: 0.5rem;
+    }
+
+    h3 {
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: var(--ion-color-medium);
+      margin: 0.5rem 0;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    p {
+      font-size: 1rem;
+      color: var(--ion-color-dark);
+      margin: 0;
+      font-weight: 500;
+    }
+
+    .genres-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      justify-content: center;
+      margin-top: 0.5rem;
+
+      .genre-tag {
+        background: var(--ion-color-primary-tint);
+        color: var(--ion-color-primary-shade);
+        padding: 0.3rem 0.8rem;
+        border-radius: 20px;
+        font-size: 0.85rem;
+        font-weight: 500;
+      }
+    }
+  }
+}
+
+.error-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 3rem 1rem;
+  text-align: center;
+
+  .error-icon {
+    font-size: 4rem;
+    color: var(--ion-color-danger);
+    margin-bottom: 1rem;
+  }
+
+  h3 {
+    color: var(--ion-color-danger);
+    margin: 0.5rem 0;
+    font-size: 1.3rem;
+  }
+
+  p {
+    color: var(--ion-color-medium);
+    margin-bottom: 1.5rem;
+  }
+}
+
+@media (min-width: 768px) {
+  .details-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .header-section {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2rem;
+    align-items: start;
+
+    .header-image {
+      margin-bottom: 0;
+    }
+  }
+}
+
+@media (min-width: 992px) {
+  .details-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
